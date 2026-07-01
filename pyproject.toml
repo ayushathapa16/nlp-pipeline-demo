@@ -1,0 +1,45 @@
+[project]
+name = "nlp-pipeline-demo"
+version = "0.1.0"
+description = "Two-stage NLP pipeline: DistilBERT pre-filter + LLM structured extraction."
+requires-python = "==3.12.*"
+
+dependencies = [
+    "openai",
+    "aiolimiter",
+    "pandas",
+    "numpy",
+    "pyarrow",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "pytest",
+    "pytest-asyncio",
+]
+
+bert = [
+    "transformers",
+    "torch",
+    "datasets",
+    "accelerate",
+    "scikit-learn",
+    "evaluate",
+]
+
+[project.scripts]
+pipeline = "main:run"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

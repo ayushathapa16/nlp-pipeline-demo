@@ -1,0 +1,36 @@
+# Environment
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+flood_env/
+
+# uv
+.uv/
+
+# Data — never commit raw or processed data
+data/
+
+# Model weights — large binaries, store in DVC or cloud storage
+model/
+checkpoints/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
